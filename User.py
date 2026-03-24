@@ -1,7 +1,6 @@
 import re
 
 from Payment import CreditCardException, Payment, PaymentException, UsernameException
-from User import User
 
 
 class User:
@@ -36,7 +35,7 @@ class User:
         else:
             raise CreditCardException("Invalid credit card number.")
 
-    def pay(self, target: User, amount: float, note):
+    def pay(self, target, amount: float, note):
         if amount <= self.balance:
             return self.pay_with_balance(target, amount, note)
 
@@ -46,7 +45,7 @@ class User:
         self.feed.append(f"{self.username} paid {target} ${amount} for {note}")
         return self.pay_with_card(target, exceeding_amount, note)
 
-    def pay_with_card(self, target: User, amount, note):
+    def pay_with_card(self, target, amount, note):
         amount = float(amount)
 
         if self.username == target.username:
@@ -64,7 +63,7 @@ class User:
 
         return payment
 
-    def pay_with_balance(self, target: User, amount, note):
+    def pay_with_balance(self, target, amount, note):
         self.balance -= amount
         payment = Payment(amount, self, target, note)
         self.feed.append(payment)

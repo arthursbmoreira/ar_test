@@ -34,7 +34,7 @@ class MiniVenmo:
             print(e)
 
         feed = bobby.retrieve_feed()
-        # venmo.render_feed(feed)
+        venmo.render_feed(feed)
 
         # bobby.add_friend(carol)
 
@@ -48,4 +48,4 @@ class TestUser(unittest.TestCase):
 
 if __name__ == "__main__":
     MiniVenmo.run()
-    # unittest.main()
+    unittest.main()
